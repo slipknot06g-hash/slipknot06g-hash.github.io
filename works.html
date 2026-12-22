@@ -6,127 +6,79 @@
 <title>SLIP — Works</title>
 <style>
   :root{
-    --text:#eef3fb;
-    --dim:#6f7d93;
-    --line:rgba(255,255,255,.10);
-    --accent:#4a86ff;
+    --ink:#0a0a0a;
+    --text:#e4ded3;
+    --dim:#7e786d;
+    --line:rgba(228,222,211,.12);
+    --sand:#ede7dc;
   }
   *{margin:0;padding:0;box-sizing:border-box;}
   body{
-    min-height:100vh;background:#06080d;color:var(--text);
+    min-height:100vh;background:var(--ink);color:var(--text);
     font-family:"Inter","Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
     -webkit-font-smoothing:antialiased;
-    padding:0 7vw 12vh;
-    position:relative;overflow-x:hidden;
+    padding:0 7vw 14vh;overflow-x:hidden;position:relative;
   }
+  .halo{
+    position:fixed;left:50%;top:-46%;width:130vw;height:130vw;max-width:1500px;max-height:1500px;
+    transform:translateX(-50%);pointer-events:none;z-index:0;
+    background:radial-gradient(circle,rgba(196,176,146,.09),rgba(196,176,146,0) 60%);
+    animation:halo 52s ease-in-out infinite;
+  }
+  @keyframes halo{0%,100%{opacity:.6;}50%{opacity:1;}}
 
-  /* 背景：漂移光晕 + 网格（比首页弱一点） */
-  .glow{
-    position:fixed;border-radius:50%;pointer-events:none;filter:blur(100px);z-index:0;
-  }
-  .glow-1{
-    width:56vw;height:56vw;max-width:760px;max-height:760px;
-    left:-12%;top:-24%;
-    background:radial-gradient(circle,rgba(44,92,205,.26),rgba(44,92,205,0) 68%);
-    animation:drift1 24s ease-in-out infinite alternate;
-  }
-  .glow-2{
-    width:48vw;height:48vw;max-width:620px;max-height:620px;
-    right:-14%;bottom:-22%;
-    background:radial-gradient(circle,rgba(24,54,120,.24),rgba(24,54,120,0) 70%);
-    animation:drift2 30s ease-in-out infinite alternate;
-  }
-  @keyframes drift1{0%{transform:translate(0,0) scale(1);opacity:.7;}50%{transform:translate(4%,5%) scale(1.14);opacity:1;}100%{transform:translate(-3%,2%) scale(1.04);opacity:.75;}}
-  @keyframes drift2{0%{transform:translate(0,0) scale(1.06);opacity:.7;}50%{transform:translate(-5%,-6%) scale(1);opacity:.95;}100%{transform:translate(3%,4%) scale(1.1);opacity:.7;}}
-  .grid{
-    position:fixed;inset:0;pointer-events:none;z-index:0;
-    background-image:
-      linear-gradient(rgba(255,255,255,.024) 1px,transparent 1px),
-      linear-gradient(90deg,rgba(255,255,255,.024) 1px,transparent 1px);
-    background-size:96px 96px;
-    mask-image:radial-gradient(circle at 50% 30%,#000 0%,rgba(0,0,0,.5) 50%,transparent 82%);
-    -webkit-mask-image:radial-gradient(circle at 50% 30%,#000 0%,rgba(0,0,0,.5) 50%,transparent 82%);
-    animation:breathe 14s ease-in-out infinite;
-  }
-  @keyframes breathe{0%,100%{opacity:.5;}50%{opacity:.95;}}
-
-  .inner{position:relative;z-index:2;max-width:960px;margin:0 auto;}
+  .inner{position:relative;z-index:2;max-width:980px;margin:0 auto;}
 
   .back{
-    display:inline-flex;align-items:center;gap:10px;
-    margin:46px 0 0;color:var(--dim);text-decoration:none;
-    font-size:11px;letter-spacing:.36em;text-transform:uppercase;
-    transition:color .4s ease,gap .4s ease;
-    animation:fadeUp 1s ease .1s both;
+    display:inline-flex;align-items:center;gap:12px;margin:48px 0 0;
+    color:var(--dim);text-decoration:none;font-size:10.5px;
+    letter-spacing:.4em;text-transform:uppercase;
+    transition:color .5s ease,gap .5s ease;animation:fade 1.2s ease both;
   }
-  .back:hover{color:#cfe0ff;gap:16px;}
-  .back span{font-size:14px;letter-spacing:0;}
+  .back:hover{color:var(--sand);gap:18px;}
 
-  header{margin:9vh 0 7vh;animation:fadeUp 1.3s cubic-bezier(.19,1,.22,1) both;}
-  .eyebrow{font-size:11px;letter-spacing:.52em;color:var(--dim);text-transform:uppercase;margin-bottom:26px;}
+  header{margin:11vh 0 8vh;animation:fade 1.6s ease both;}
+  .eyebrow{font-size:10.5px;letter-spacing:.56em;text-transform:uppercase;color:var(--dim);margin-bottom:30px;}
   h1{
-    font-size:clamp(38px,6.4vw,76px);font-weight:200;
-    letter-spacing:.2em;text-indent:.2em;line-height:1;
+    font-family:Georgia,"Times New Roman","Songti SC",serif;
+    font-size:clamp(40px,6.6vw,78px);font-weight:400;
+    letter-spacing:.18em;text-indent:.18em;line-height:1;color:var(--sand);
   }
-  .rule{
-    width:56px;height:1px;margin-top:34px;
-    background:linear-gradient(90deg,rgba(255,255,255,.5),rgba(255,255,255,0));
-  }
+  .rule{width:52px;height:1px;margin-top:38px;background:linear-gradient(90deg,rgba(228,222,211,.45),rgba(228,222,211,0));}
 
   .list{border-top:1px solid var(--line);}
   .row{
-    display:grid;grid-template-columns:64px 1fr auto 34px;
-    align-items:center;gap:18px;
-    padding:34px 4px;
-    border-bottom:1px solid var(--line);
-    text-decoration:none;color:inherit;
-    position:relative;
-    transition:padding-left .45s ease,background .45s ease;
-    animation:fadeUp 1s ease both;
+    display:grid;grid-template-columns:62px 1fr auto 30px;align-items:center;gap:20px;
+    padding:38px 2px;border-bottom:1px solid var(--line);
+    text-decoration:none;color:inherit;position:relative;
+    transition:padding-left .55s ease;
+    animation:fade 1.2s ease both;
   }
-  .row:nth-child(1){animation-delay:.15s;}
-  .row:nth-child(2){animation-delay:.25s;}
-  .row:nth-child(3){animation-delay:.35s;}
-  .row::before{
-    content:"";position:absolute;left:0;top:0;bottom:0;width:0;
-    background:linear-gradient(90deg,rgba(74,134,255,.14),transparent);
-    transition:width .5s ease;
-  }
-  .row:hover{padding-left:18px;}
-  .row:hover::before{width:100%;}
-  .num{
-    font-size:11px;letter-spacing:.24em;color:rgba(255,255,255,.28);
-    transition:color .45s ease;
-  }
-  .row:hover .num{color:var(--accent);}
-  .title{font-size:clamp(17px,2.2vw,22px);font-weight:300;letter-spacing:.08em;color:#dbe6f7;}
-  .meta{font-size:11.5px;letter-spacing:.24em;color:var(--dim);text-transform:uppercase;}
-  .arrow{
-    font-size:15px;color:rgba(255,255,255,.18);
-    transition:transform .45s ease,color .45s ease;
-  }
-  .row:hover .arrow{transform:translateX(6px);color:var(--accent);}
+  .row:nth-child(1){animation-delay:.1s;}
+  .row:nth-child(2){animation-delay:.2s;}
+  .row:nth-child(3){animation-delay:.3s;}
+  .row:hover{padding-left:16px;}
+  .num{font-size:10.5px;letter-spacing:.28em;color:rgba(228,222,211,.26);transition:color .55s ease;}
+  .row:hover .num{color:var(--sand);}
+  .title{font-size:clamp(17px,2.1vw,21px);font-weight:300;letter-spacing:.1em;color:#ddd6c9;}
+  .meta{font-size:10.5px;letter-spacing:.26em;color:var(--dim);text-transform:uppercase;}
+  .arrow{font-size:14px;color:rgba(228,222,211,.16);transition:transform .55s ease,color .55s ease;}
+  .row:hover .arrow{transform:translateX(6px);color:var(--sand);}
 
-  .note{
-    margin-top:56px;font-size:12px;letter-spacing:.18em;color:rgba(255,255,255,.26);
-    animation:fadeUp 1s ease .5s both;
-  }
+  .note{margin-top:60px;font-size:11px;letter-spacing:.22em;color:rgba(228,222,211,.22);animation:fade 1.2s ease .4s both;}
 
-  @keyframes fadeUp{0%{opacity:0;transform:translateY(14px);}100%{opacity:1;transform:translateY(0);}}
+  @keyframes fade{0%{opacity:0;transform:translateY(12px);}100%{opacity:1;transform:translateY(0);}}
   @media (prefers-reduced-motion:reduce){*{animation:none !important;transition:none !important;}}
   @media (max-width:560px){
-    .row{grid-template-columns:42px 1fr 26px;gap:12px;padding:26px 2px;}
+    .row{grid-template-columns:40px 1fr 24px;gap:12px;padding:28px 2px;}
     .meta{display:none;}
   }
 </style>
 </head>
 <body>
-  <div class="glow glow-1"></div>
-  <div class="glow glow-2"></div>
-  <div class="grid"></div>
-
+  <div class="halo"></div>
   <div class="inner">
-    <a class="back" href="index.html"><span>←</span>Back</a>
+    <a class="back" href="index.html"><span>←</span> Back</a>
 
     <header>
       <div class="eyebrow">Selected Works / 2026</div>
@@ -135,22 +87,22 @@
     </header>
 
     <div class="list">
-      <a class="row" href="#">
+      <a class="row" href="case-01.html">
         <div class="num">01</div>
-        <div class="title">待添加</div>
-        <div class="meta">内容策划</div>
+        <div class="title">从喊叫到克制</div>
+        <div class="meta">Visual</div>
         <div class="arrow">→</div>
       </a>
       <a class="row" href="#">
         <div class="num">02</div>
         <div class="title">待添加</div>
-        <div class="meta">短视频脚本</div>
+        <div class="meta">Copywriting</div>
         <div class="arrow">→</div>
       </a>
       <a class="row" href="#">
         <div class="num">03</div>
         <div class="title">待添加</div>
-        <div class="meta">数据分析</div>
+        <div class="meta">Video</div>
         <div class="arrow">→</div>
       </a>
     </div>
