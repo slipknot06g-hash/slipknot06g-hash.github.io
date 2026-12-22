@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SLIPKNOT — 电子商务 / 内容与运营</title>
+<style>
+  :root{
+    --bg:#070a10;
+    --bg2:#0d1526;
+    --line:rgba(120,170,255,.18);
+    --text:#e8eefb;
+    --dim:#7f8ea8;
+    --accent:#3f7bff;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{height:100%;}
+  body{
+    background:
+      radial-gradient(1200px 700px at 78% -10%, rgba(47,101,214,.28), transparent 60%),
+      radial-gradient(900px 600px at 8% 110%, rgba(30,64,140,.25), transparent 62%),
+      linear-gradient(160deg,#070a10 0%,#0a1020 48%,#070a10 100%);
+    color:var(--text);
+    font-family:"Inter","Helvetica Neue","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+    display:flex;align-items:center;justify-content:center;
+    padding:6vw 7vw;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{width:100%;max-width:920px;}
+  .eyebrow{
+    font-size:12px;letter-spacing:.42em;color:var(--dim);
+    text-transform:uppercase;margin-bottom:34px;
+  }
+  .eyebrow span{color:var(--accent);}
+  h1{
+    font-size:clamp(46px,8.4vw,104px);
+    font-weight:200;letter-spacing:.12em;line-height:1.04;
+    margin-bottom:10px;
+  }
+  .rule{
+    width:56px;height:2px;background:linear-gradient(90deg,var(--accent),rgba(63,123,255,0));
+    margin:30px 0 28px;
+  }
+  .sub{
+    font-size:clamp(15px,1.9vw,19px);color:#c3cfe4;font-weight:300;letter-spacing:.06em;
+    max-width:34em;line-height:1.9;
+  }
+  .tags{display:flex;flex-wrap:wrap;gap:10px;margin-top:38px;}
+  .tag{
+    font-size:12.5px;letter-spacing:.08em;color:#9fb4d4;
+    border:1px solid var(--line);border-radius:999px;
+    padding:8px 16px;backdrop-filter:blur(6px);
+  }
+  .foot{
+    margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;
+    font-size:12.5px;color:var(--dim);letter-spacing:.05em;
+  }
+  .foot b{color:#b9c8de;font-weight:400;}
+  @media (max-width:560px){
+    .foot{flex-direction:column;}
+  }
+</style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="eyebrow">Portfolio <span>/</span> 2026</div>
+    <h1>SLIPKNOT</h1>
+    <div class="rule"></div>
+    <p class="sub">
+      电子商务专业在读。关注内容策划、店铺运营与短视频选题，
+      用数据判断选题，用文案把产品讲清楚。
+    </p>
+    <div class="tags">
+      <div class="tag">小红书内容</div>
+      <div class="tag">抖音选题</div>
+      <div class="tag">店铺数据</div>
+      <div class="tag">短视频脚本</div>
+    </div>
+    <div class="foot">
+      <div>联系方式：<b>待填写</b></div>
+      <div>Built with GitHub Pages</div>
+    </div>
+  </main>
+</body>
+</html>
